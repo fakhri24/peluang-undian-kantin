@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="id" data-theme="light" data-palette="rosepine" data-projector="off">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#286983" />
+    <meta name="color-scheme" content="light dark" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Undian Kantin Sekolah · Lab Peluang Kejadian Majemuk</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23286983'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3EP%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <link rel="stylesheet" href="./src/styles/components.css" />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+    />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"
+    ></script>
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <a href="#judul-utama" class="skip-link">Lewati ke konten utama</a>
+
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-block">
+          <p class="brand-kicker">Matematika Kelas X · Peluang Kejadian Majemuk</p>
+          <h1 id="judul-utama" class="header-title" tabindex="-1">Undian Kantin Sekolah</h1>
+        </div>
+        <div class="header-actions">
+          <button
+            type="button"
+            class="btn btn-soft btn-sm"
+            data-action="toggle-projector"
+            data-ref="projector-toggle"
+            aria-pressed="false"
+          >
+            Mode Proyektor
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline btn-sm"
+            data-action="toggle-theme"
+            data-ref="theme-toggle"
+            aria-pressed="false"
+          >
+            Mode Gelap
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="app" class="app-main" data-ui="app-root">
+      <div
+        class="alert-banner"
+        role="status"
+        aria-live="polite"
+        data-ref="alert-banner"
+        data-state="closed"
+      ></div>
+
+      <nav class="stage-nav" aria-label="Navigasi tahap pembelajaran">
+        <div class="stage-tablist" role="tablist" aria-label="Tahap belajar" data-ref="stage-tablist">
+          <button
+            type="button"
+            id="tab-experiment"
+            class="stage-tab"
+            role="tab"
+            aria-selected="true"
+            tabindex="0"
+            data-action="set-tab"
+            data-tab="experiment"
+            data-state="active"
+          >
+            <span class="stage-num" aria-hidden="true">1</span>
+            <span>Eksperimen Kotak</span>
+          </button>
+          <button
+            type="button"
+            id="tab-ani"
+            class="stage-tab"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+            data-action="set-tab"
+            data-tab="ani"
+            data-state="inactive"
+          >
+            <span class="stage-num" aria-hidden="true">2</span>
+            <span>Dilema Anna</span>
+          </button>
+          <button
+            type="button"
+            id="tab-reflection"
+            class="stage-tab"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+            data-action="set-tab"
+            data-tab="reflection"
+            data-state="inactive"
+          >
+            <span class="stage-num" aria-hidden="true">3</span>
+            <span>Refleksi Antrean</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- TAHAP 1: EKSPERIMEN KOTAK -->
+      <section
+        class="stage-panel"
+        role="tabpanel"
+        aria-labelledby="tab-experiment"
+        data-panel="experiment"
+        data-ref="panel-experiment"
+      >
+        <div class="stage-stack">
+          <div class="panel-card">
+            <div class="panel-top-row">
+              <div>
+                <h2 class="section-title">Eksperimen Kotak Undian</h2>
+                <p class="section-lead">
+                  Kotak berisi <strong>6 Minuman Gratis</strong>, <strong>4 Makanan Gratis</strong>,
+                  dan <strong>5 Kertas Kosong</strong> (total 15 kertas). Bandingkan apa yang terjadi
+                  pada ruang sampel <span class="nw">$n(S)$</span> di kedua aturan berikut.
+                </p>
+              </div>
+              <div
+                class="segmented-control"
+                role="group"
+                aria-label="Pilih aturan pengembalian kartu"
+              >
+                <button
+                  type="button"
+                  class="seg-btn"
+                  data-action="set-rule"
+                  data-rule="return-all"
+                  data-state="inactive"
+                  aria-pressed="false"
+                >
+                  Aturan A · Semua Dikembalikan
+                </button>
+                <button
+                  type="button"
+                  class="seg-btn"
+                  data-action="set-rule"
+                  data-rule="return-empty"
+                  data-state="active"
+                  aria-pressed="true"
+                >
+                  Aturan B · Hanya Kosong Dikembalikan
+                </button>
+              </div>
+            </div>
+
+            <p class="rule-callout" data-ref="rule-description"></p>
+
+            <div class="experiment-grid">
+              <div class="box-zone">
+                <div class="zone-head">
+                  <h3 class="zone-title">Jumlah Kertas di dalam Kotak Undian</h3>
+                  <span class="badge badge-primary" data-ref="box-total-badge">15 kartu di kotak</span>
+                </div>
+
+                <div class="voucher-groups" data-ref="card-token-grid">
+                  <div class="voucher-group" data-group="drink">
+                    <div
+                      class="voucher-pile"
+                      role="list"
+                      aria-label="Kupon Minuman Gratis dalam kotak"
+                      data-ref="pile-drink"
+                    ></div>
+                    <p class="voucher-count-pill" data-card-type="drink">
+                      <strong data-ref="count-drink">6</strong> kertas
+                    </p>
+                  </div>
+
+                  <div class="voucher-group" data-group="food">
+                    <div
+                      class="voucher-pile"
+                      role="list"
+                      aria-label="Kupon Makanan Gratis dalam kotak"
+                      data-ref="pile-food"
+                    ></div>
+                    <p class="voucher-count-pill" data-card-type="food">
+                      <strong data-ref="count-food">4</strong> kertas
+                    </p>
+                  </div>
+
+                  <div class="voucher-group" data-group="empty">
+                    <div
+                      class="voucher-pile"
+                      role="list"
+                      aria-label="Kertas Kosong dalam kotak"
+                      data-ref="pile-empty"
+                    ></div>
+                    <p class="voucher-count-pill" data-card-type="empty">
+                      <strong data-ref="count-empty">5</strong> kertas
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-zone">
+                <div class="control-actions-col">
+                  <div class="action-cluster">
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-lg"
+                      data-action="draw-random"
+                      data-ref="btn-draw-random"
+                    >
+                      Ambil 1 Kartu Acak
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      data-action="reset-experiment"
+                      data-ref="btn-reset-experiment"
+                    >
+                      Reset Kotak
+                    </button>
+                  </div>
+
+                  <div class="manual-pick-block">
+                    <p class="micro-label">Atau pilih kartu tertentu untuk demonstrasi cepat:</p>
+                    <div class="manual-pick-row" role="group" aria-label="Pilih jenis kartu langsung">
+                      <button
+                        type="button"
+                        class="pick-btn"
+                        data-action="draw-specific"
+                        data-card="drink"
+                        data-card-type="drink"
+                        data-ref="btn-pick-drink"
+                      >
+                        Minuman Gratis
+                      </button>
+                      <button
+                        type="button"
+                        class="pick-btn"
+                        data-action="draw-specific"
+                        data-card="food"
+                        data-card-type="food"
+                        data-ref="btn-pick-food"
+                      >
+                        Makanan Gratis
+                      </button>
+                      <button
+                        type="button"
+                        class="pick-btn"
+                        data-action="draw-specific"
+                        data-card="empty"
+                        data-card-type="empty"
+                        data-ref="btn-pick-empty"
+                      >
+                        Kertas Kosong
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="last-draw-card"
+                  role="status"
+                  aria-live="polite"
+                  data-ref="last-draw-card"
+                  data-state="idle"
+                >
+                  <p class="last-draw-title" data-ref="last-draw-title">
+                    Belum ada kartu yang diambil.
+                  </p>
+                  <p class="last-draw-detail" data-ref="last-draw-detail">
+                    Klik tombol Ambil 1 Kartu Acak atau pilih salah satu kartu di atas untuk melihat
+                    perubahan ruang sampel.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <section class="stats-grid" aria-label="Ringkasan ruang sampel dan peluang saat ini">
+            <article class="stat-card">
+              <p class="stat-label">Ruang Sampel $n(S)$</p>
+              <p class="stat-value" data-ref="metric-total">15</p>
+              <p class="stat-sub" data-ref="metric-total-sub">Sisa hadiah: 10 · Kosong: 5</p>
+            </article>
+            <article class="stat-card">
+              <p class="stat-label">Peluang Minuman $P(M)$</p>
+              <p class="stat-value" data-ref="metric-drink">6/15</p>
+              <p class="stat-sub" data-ref="metric-drink-sub">= 2/5 (40,0%)</p>
+            </article>
+            <article class="stat-card">
+              <p class="stat-label">Peluang Makanan $P(K)$</p>
+              <p class="stat-value" data-ref="metric-food">4/15</p>
+              <p class="stat-sub" data-ref="metric-food-sub">26,7%</p>
+            </article>
+            <article class="stat-card stat-card-highlight">
+              <p class="stat-label">Peluang Hadiah $P(M \cup K)$</p>
+              <p class="stat-value" data-ref="metric-prize">10/15</p>
+              <p class="stat-sub" data-ref="metric-prize-sub">= 2/3 (66,7%)</p>
+            </article>
+          </section>
+
+          <div class="panel-card">
+            <div class="zone-head">
+              <h3 class="panel-heading">Tabel Pengamatan Pengambilan</h3>
+              <span class="badge" data-ref="history-count-badge">0 pengambilan</span>
+            </div>
+            <div
+              class="data-table-wrap"
+              tabindex="0"
+              role="region"
+              aria-label="Tabel pengamatan pengambilan kartu"
+            >
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Ke-</th>
+                    <th scope="col">Kartu Terambil</th>
+                    <th scope="col">Status Kartu</th>
+                    <th scope="col">Ruang Sampel $n(S)$</th>
+                    <th scope="col">$P(\text{Hadiah})$ Berikutnya</th>
+                  </tr>
+                </thead>
+                <tbody data-ref="history-tbody"></tbody>
+              </table>
+            </div>
+            <p class="empty-note" data-ref="history-empty-note" data-state="visible">
+              Lakukan beberapa kali pengambilan di Aturan A lalu bandingkan dengan Aturan B untuk
+              mengamati pola perubahan $n(S)$.
+            </p>
+          </div>
+
+          <details class="concept-disclosure" data-ref="concept-disclosure">
+            <summary class="disclosure-summary">
+              <span>Ringkasan Konsep: Ruang Sampel Tetap vs Dinamis</span>
+            </summary>
+            <div class="disclosure-body math-section">
+              <div class="rumus-chip-grid kol2">
+                <div class="rumus-chip">
+                  <p class="chip-caption">Dua Kejadian Saling Lepas</p>
+                  <p>$$P(M \cup K) = P(M) + P(K)$$</p>
+                </div>
+                <div class="rumus-chip">
+                  <p class="chip-caption">Peluang Saat Sisa $x$ Hadiah Terambil</p>
+                  <p>$$P(\text{Hadiah}) = \frac{10 - x}{15 - x}$$</p>
+                </div>
+              </div>
+              <ul class="langkah-list">
+                <li>
+                  Pada <strong>Aturan A (semua dikembalikan)</strong>, setiap kartu selalu masuk
+                  kembali sehingga <span class="nw">$n(S) = 15$</span> tidak berubah dan peluang
+                  hadiah selalu tetap <span class="nw">$\frac{10}{15} = \frac{2}{3}$.</span>
+                </li>
+                <li>
+                  Pada <strong>Aturan B (hanya kosong dikembalikan)</strong>, pengambilan kartu
+                  kosong tidak mengubah <span class="nw">$n(S)$,</span> tetapi setiap 1 hadiah yang
+                  terambil mengurangi pembilang sekaligus penyebut sebanyak 1.
+                </li>
+                <li>
+                  Karena satu kartu tidak mungkin sekaligus Minuman dan Makanan (saling lepas),
+                  peluang mendapat hadiah cukup menjumlahkan
+                  <span class="nw">$P(M) + P(K)$.</span>
+                </li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- TAHAP 2: DILEMA ANI -->
+      <section
+        class="stage-panel"
+        role="tabpanel"
+        aria-labelledby="tab-ani"
+        data-panel="ani"
+        data-ref="panel-ani"
+        hidden
+      >
+        <div class="stage-stack">
+          <div class="panel-card">
+            <div class="panel-top-row">
+              <div>
+                <h2 class="section-title">Dilema Kotak Undian Anna</h2>
+                <p class="section-lead" data-ref="ani-prompt-text">
+                  Kotak berisi 6 Minuman, 4 Makanan, dan 5 Kertas Kosong. Hanya kertas kosong yang
+                  selalu dikembalikan.
+                </p>
+              </div>
+              <div class="segmented-control" role="group" aria-label="Pilih kasus target peluang">
+                <button
+                  type="button"
+                  class="seg-btn"
+                  data-action="set-ani-case"
+                  data-case="two-thirds"
+                  data-state="active"
+                  aria-pressed="true"
+                >
+                  Kasus 1 · Target 2/3
+                </button>
+                <button
+                  type="button"
+                  class="seg-btn"
+                  data-action="set-ani-case"
+                  data-case="seven-twelfths"
+                  data-state="inactive"
+                  aria-pressed="false"
+                >
+                  Kasus 2 · Target 7/12
+                </button>
+              </div>
+            </div>
+
+            <div class="challenge-banner" data-ref="ani-case-banner">
+              <span class="badge badge-primary" data-ref="ani-target-badge">Target Anna: 2/3</span>
+              <p class="challenge-question" data-ref="ani-question-copy"></p>
+            </div>
+
+            <div class="zone-head">
+              <h3 class="zone-title">Susun Pengambilan 4 Orang Sebelum Anna</h3>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                data-action="reset-ani-slots"
+              >
+                Reset Slot
+              </button>
+            </div>
+
+            <div class="slots-grid" data-ref="ani-slots-grid"></div>
+
+            <div class="ani-result-panel" data-ref="ani-result-panel" data-state="miss">
+              <div class="ani-result-metrics">
+                <div>
+                  <p class="stat-label">Sisa di Kotak Saat Giliran Anna</p>
+                  <p class="result-box-line" data-ref="ani-remaining-line">
+                    5 Minuman · 3 Makanan · 5 Kosong (total 13 kartu)
+                  </p>
+                </div>
+                <div class="ani-prob-readout">
+                  <p class="stat-label">Peluang Anna Sekarang</p>
+                  <p class="ani-prob-big" data-ref="ani-prob-value">8/13</p>
+                  <p class="stat-sub" data-ref="ani-prob-sub">61,5%</p>
+                </div>
+              </div>
+              <p class="ani-verdict" role="status" aria-live="polite" data-ref="ani-verdict">
+                Belum cocok dengan target. Coba ubah kartu yang diambil 4 orang sebelum Anna.
+              </p>
+            </div>
+
+            <div class="combo-tracker">
+              <div class="zone-head">
+                <h3 class="zone-title">Kombinasi Valid yang Sudah Ditemukan</h3>
+                <span class="badge badge-success" data-ref="ani-combo-counter">0 / 1 ditemukan</span>
+              </div>
+              <p class="micro-label" data-ref="ani-combo-hint">
+                Urutan pengambilan 4 orang tidak memengaruhi sisa isi kotak—yang menentukan adalah
+                jumlah masing-masing jenis kartu.
+              </p>
+              <div class="combo-pill-grid" data-ref="ani-combo-list"></div>
+            </div>
+          </div>
+
+          <details class="concept-disclosure" data-ref="ani-bridge-disclosure">
+            <summary class="disclosure-summary">
+              <span>Buka Jembatan Aljabar &amp; Diagram Jalur ($x = 0$ sampai $4$)</span>
+            </summary>
+            <div class="disclosure-body math-section">
+              <div class="bridge-block">
+                <h3 class="zone-title">1. Diagram Jalur Berdasarkan Banyak Hadiah Terambil ($x$)</h3>
+                <p class="micro-label">
+                  Klik salah satu baris jalur untuk langsung mencobanya pada 4 slot di atas.
+                </p>
+                <div class="path-list" data-ref="ani-path-list"></div>
+              </div>
+
+              <div class="bridge-block" data-ref="proof-two-thirds">
+                <h3 class="zone-title">2. Pembuktian Aljabar (Target $\frac{2}{3}$)</h3>
+                <p>
+                  Misalkan $x$ menyatakan banyak kertas <strong>hadiah</strong> (Minuman atau
+                  Makanan) yang terambil oleh 4 orang sebelum Anna, dengan
+                  <span class="nw">$0 \le x \le 4$.</span>
+                </p>
+                <p>
+                  Karena kertas kosong selalu dikembalikan, jumlah kertas kosong tetap $5$. Saat
+                  giliran Anna, sisa hadiah adalah <span class="nw">$10 - x$</span> dan total kertas
+                  dalam kotak adalah <span class="nw">$15 - x$.</span>
+                </p>
+                <div
+                  class="proof-math-box"
+                  tabindex="0"
+                  role="region"
+                  aria-label="Langkah aljabar target dua pertiga"
+                >
+                  $$
+                  \begin{aligned}
+                  P(\text{Hadiah}) &= \frac{2}{3} \\
+                  \frac{10 - x}{15 - x} &= \frac{2}{3} \\
+                  3(10 - x) &= 2(15 - x) \; \text{(kali silang)} \\
+                  30 - 3x &= 30 - 2x \\
+                  30 - 30 &= 3x - 2x \\
+                  x &= \boxed{0}
+                  \end{aligned}
+                  $$
+                </div>
+                <p class="proof-conclusion">
+                  <strong>Kesimpulan:</strong> Tidak ada satu pun hadiah yang terambil sebelumnya.
+                  Keempat orang sebelum Anna semuanya mengambil <strong>Kertas Kosong</strong>
+                  <span class="nw">($0$ Minuman, $0$ Makanan, $4$ Kosong).</span>
+                </p>
+              </div>
+
+              <div class="bridge-block" data-ref="proof-seven-twelfths" hidden>
+                <h3 class="zone-title">2. Pembuktian Aljabar (Target $\frac{7}{12}$)</h3>
+                <p>
+                  Dengan pemisalan yang sama, misalkan $x$ menyatakan banyak kertas
+                  <strong>hadiah</strong> yang terambil oleh 4 orang sebelum Anna
+                  <span class="nw">($0 \le x \le 4$).</span>
+                </p>
+                <div
+                  class="proof-math-box"
+                  tabindex="0"
+                  role="region"
+                  aria-label="Langkah aljabar target tujuh per dua belas"
+                >
+                  $$
+                  \begin{aligned}
+                  P(\text{Hadiah}) &= \frac{7}{12} \\
+                  \frac{10 - x}{15 - x} &= \frac{7}{12} \\
+                  12(10 - x) &= 7(15 - x) \; \text{(kali silang)} \\
+                  120 - 12x &= 105 - 7x \\
+                  120 - 105 &= 12x - 7x \\
+                  15 &= 5x \\
+                  x &= \boxed{3} \quad \text{(bagi 5)}
+                  \end{aligned}
+                  $$
+                </div>
+                <p class="proof-conclusion">
+                  <strong>Kesimpulan:</strong> Tepat <strong>3 hadiah</strong> dan
+                  <strong>1 Kertas Kosong</strong> sudah terambil sebelumnya. Karena 3 hadiah
+                  terdiri dari Minuman ($m$) dan Makanan ($k$) dengan
+                  <span class="nw">$m + k = 3$,</span> ada <strong>4 kombinasi</strong> valid:
+                  <span class="nw">$(3,0,1)$,</span> <span class="nw">$(2,1,1)$,</span>
+                  <span class="nw">$(1,2,1)$,</span> dan <span class="nw">$(0,3,1)$.</span>
+                </p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- TAHAP 3: REFLEKSI ANTREAN -->
+      <section
+        class="stage-panel"
+        role="tabpanel"
+        aria-labelledby="tab-reflection"
+        data-panel="reflection"
+        data-ref="panel-reflection"
+        hidden
+      >
+        <div class="stage-stack">
+          <div class="panel-card">
+            <h2 class="section-title">Apakah Urutan Antrean Memengaruhi Peluang?</h2>
+            <p class="section-lead">
+              Bayangkan undian baru dimulai dengan Aturan B (<strong>hanya kertas kosong
+              dikembalikan</strong>) dan kamu belum tahu kartu apa yang akan terambil orang lain.
+              Menurutmu, posisi antrean mana yang paling menguntungkan?
+            </p>
+
+            <div class="guess-grid" role="group" aria-label="Pilih tebakan posisi antrean">
+              <button
+                type="button"
+                class="guess-card"
+                data-action="pick-guess"
+                data-guess="first"
+                data-state="inactive"
+                aria-pressed="false"
+              >
+                <span class="guess-title">Antre Orang ke-1</span>
+                <span class="guess-desc">Lebih awal mengambil, lebih besar peluang dapat hadiah.</span>
+              </button>
+              <button
+                type="button"
+                class="guess-card"
+                data-action="pick-guess"
+                data-guess="same"
+                data-state="inactive"
+                aria-pressed="false"
+              >
+                <span class="guess-title">Sama Saja</span>
+                <span class="guess-desc">Posisi depan maupun belakang peluang rata-ratanya sama.</span>
+              </button>
+              <button
+                type="button"
+                class="guess-card"
+                data-action="pick-guess"
+                data-guess="fifth"
+                data-state="inactive"
+                aria-pressed="false"
+              >
+                <span class="guess-title">Antre Orang ke-5</span>
+                <span class="guess-desc">Menunggu beberapa orang dulu memberi peluang lebih besar.</span>
+              </button>
+            </div>
+
+            <div class="reveal-trigger-row" data-ref="proof-trigger-row">
+              <button
+                type="button"
+                class="btn btn-soft btn-sm"
+                data-action="reveal-proof"
+              >
+                Langsung Buka Pembuktian Grafik
+              </button>
+            </div>
+
+            <div
+              class="callout guess-feedback"
+              role="status"
+              aria-live="polite"
+              data-ref="guess-feedback"
+              data-state="closed"
+              hidden
+            >
+              <p class="guess-feedback-title" data-ref="guess-feedback-title"></p>
+              <p data-ref="guess-feedback-body"></p>
+            </div>
+          </div>
+
+          <div class="panel-card" data-ref="queue-proof-card" hidden>
+            <div class="panel-top-row">
+              <div>
+                <h3 class="panel-heading">Bukti Peluang Menang: Orang ke-1 s.d. Orang ke-10</h3>
+                <p class="micro-label">
+                  Batang menampilkan peluang teoretis pada Aturan B (hanya kosong dikembalikan).
+                  Garis putus-putus menandai peluang konstan 66,7% pada Aturan A.
+                </p>
+              </div>
+              <div class="sim-actions">
+                <button
+                  type="button"
+                  class="btn btn-primary btn-sm"
+                  data-action="run-sim"
+                  data-rounds="100"
+                >
+                  Uji 100 Ronde
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-soft btn-sm"
+                  data-action="run-sim"
+                  data-rounds="500"
+                >
+                  +500 Ronde
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm"
+                  data-action="reset-sim"
+                  data-ref="btn-reset-sim"
+                >
+                  Reset Uji
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="chart-frame"
+              tabindex="0"
+              role="region"
+              aria-label="Grafik peluang menang Orang ke-1 sampai Orang ke-10"
+              data-ref="queue-chart-wrap"
+            ></div>
+
+            <div class="chart-legend" role="group" aria-label="Legenda grafik peluang antrean">
+              <span class="chart-legend-item">
+                <span class="legend-swatch" data-swatch-kind="bar" aria-hidden="true"></span>
+                <span>Teori Aturan B (Hanya Kosong Kembali)</span>
+              </span>
+              <span class="chart-legend-item">
+                <span class="legend-swatch" data-swatch-kind="line" aria-hidden="true"></span>
+                <span>Acuan Aturan A (Konstan 66,7%)</span>
+              </span>
+              <span class="chart-legend-item">
+                <span class="legend-swatch" data-swatch-kind="dot" aria-hidden="true"></span>
+                <span data-ref="sim-status-label">Belum ada uji simulasi (0 ronde)</span>
+              </span>
+            </div>
+
+            <div class="stats-grid" data-ref="queue-highlights"></div>
+          </div>
+
+          <section class="discussion-grid" aria-label="Pertanyaan pemantik diskusi kelas">
+            <article class="panel-card discussion-card">
+              <span class="badge badge-primary">Diskusi 1</span>
+              <h3 class="panel-heading">Mencermati Undian di Sekitar Kita</h3>
+              <p>
+                Bagaimana pemahaman peluang bertingkat dan perubahan ruang sampel mengubah cara
+                pandang kita saat menghadapi undian atau promo berhadiah di kehidupan nyata?
+              </p>
+            </article>
+            <article class="panel-card discussion-card">
+              <span class="badge badge-warn">Diskusi 2</span>
+              <h3 class="panel-heading">Aturan Pengembalian &amp; Posisi Antrean</h3>
+              <p>
+                Mengapa aturan <em>hanya kertas kosong yang dikembalikan</em> membuat antre lebih
+                awal lebih menguntungkan—berbeda dengan undian yang semua kartunya dikembalikan?
+              </p>
+            </article>
+          </section>
+        </div>
+      </section>
+
+      <footer class="stage-footer">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-action="step-tab"
+          data-dir="prev"
+          data-ref="btn-prev-stage"
+          hidden
+        >
+          Tahap Sebelumnya
+        </button>
+        <p class="footer-step-label" data-ref="footer-step-label">Tahap 1 dari 3</p>
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-action="step-tab"
+          data-dir="next"
+          data-ref="btn-next-stage"
+        >
+          Lanjut ke Dilema Anna
+        </button>
+      </footer>
+    </main>
+
+    <div
+      class="toast-region"
+      popover="manual"
+      role="region"
+      aria-label="Notifikasi"
+      aria-live="polite"
+      data-ref="toast-region"
+    ></div>
+
+    <template data-ref="tpl-toast">
+      <div class="toast-item" data-ui="toast-item" data-tone="info">
+        <div class="toast-body">
+          <p class="toast-title" data-ref="toast-title"></p>
+          <p data-ref="toast-text"></p>
+        </div>
+        <button
+          type="button"
+          class="btn btn-ghost btn-sm"
+          data-action="dismiss-toast"
+          aria-label="Tutup notifikasi"
+        >
+          ×
+        </button>
+      </div>
+    </template>
+
+    <template data-ref="tpl-card-token">
+      <div
+        class="card-token voucher-ticket"
+        role="listitem"
+        data-ui="card-token"
+        data-card-type="drink"
+        data-state="in-box"
+      >
+        <svg
+          class="voucher-svg"
+          viewBox="0 0 160 84"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            class="voucher-shape"
+            d="M 9 2 L 151 2 A 7 7 0 0 0 158 9 L 158 35 A 7 7 0 0 0 158 49 L 158 75 A 7 7 0 0 0 151 82 L 9 82 A 7 7 0 0 0 2 75 L 2 49 A 7 7 0 0 0 2 35 L 2 9 A 7 7 0 0 0 9 2 Z"
+            vector-effect="non-scaling-stroke"
+          />
+          <line
+            class="voucher-perf"
+            x1="15"
+            y1="12"
+            x2="15"
+            y2="72"
+            vector-effect="non-scaling-stroke"
+          />
+          <line
+            class="voucher-perf"
+            x1="145"
+            y1="12"
+            x2="145"
+            y2="72"
+            vector-effect="non-scaling-stroke"
+          />
+        </svg>
+        <span class="voucher-label">
+          <span class="voucher-line-1" data-ref="token-line-1">Minuman</span>
+          <span class="voucher-line-2" data-ref="token-line-2">Gratis</span>
+        </span>
+      </div>
+    </template>
+
+    <template data-ref="tpl-history-row">
+      <tr data-ui="history-row">
+        <td data-ref="col-step"></td>
+        <td><span class="mini-pill" data-ref="col-card" data-card-type="drink"></span></td>
+        <td data-ref="col-status"></td>
+        <td class="mono-cell" data-ref="col-total"></td>
+        <td class="mono-cell" data-ref="col-prob"></td>
+      </tr>
+    </template>
+
+    <template data-ref="tpl-ani-slot">
+      <article class="slot-card" data-ui="ani-slot" data-slot-index="0">
+        <p class="slot-heading" data-ref="slot-heading">Orang ke-1</p>
+        <div class="slot-btn-stack" role="group" data-ref="slot-group">
+          <button
+            type="button"
+            class="slot-pick-btn"
+            data-action="set-ani-slot"
+            data-slot-index="0"
+            data-card="drink"
+            data-card-type="drink"
+            data-state="inactive"
+            aria-pressed="false"
+          >
+            Minuman
+          </button>
+          <button
+            type="button"
+            class="slot-pick-btn"
+            data-action="set-ani-slot"
+            data-slot-index="0"
+            data-card="food"
+            data-card-type="food"
+            data-state="inactive"
+            aria-pressed="false"
+          >
+            Makanan
+          </button>
+          <button
+            type="button"
+            class="slot-pick-btn"
+            data-action="set-ani-slot"
+            data-slot-index="0"
+            data-card="empty"
+            data-card-type="empty"
+            data-state="inactive"
+            aria-pressed="false"
+          >
+            Kosong
+          </button>
+        </div>
+      </article>
+    </template>
+
+    <template data-ref="tpl-combo-pill">
+      <button
+        type="button"
+        class="combo-pill"
+        data-ui="combo-pill"
+        data-action="apply-ani-combo"
+        data-state="locked"
+      >
+        <span class="combo-mark" data-ref="combo-mark" aria-hidden="true">○</span>
+        <span data-ref="combo-text"></span>
+      </button>
+    </template>
+
+    <template data-ref="tpl-path-row">
+      <button
+        type="button"
+        class="path-row"
+        data-ui="path-row"
+        data-action="apply-ani-branch"
+        data-state="normal"
+      >
+        <span class="path-x" data-ref="path-x"></span>
+        <span class="path-desc" data-ref="path-desc"></span>
+        <span class="path-ratio" data-ref="path-ratio"></span>
+        <span class="path-badge" data-ref="path-badge"></span>
+      </button>
+    </template>
+
+    <template data-ref="tpl-queue-highlight">
+      <article class="stat-card" data-ui="queue-highlight">
+        <p class="stat-label" data-ref="qh-label"></p>
+        <p class="stat-value" data-ref="qh-theory"></p>
+        <p class="stat-sub" data-ref="qh-sim"></p>
+      </article>
+    </template>
+  </body>
+</html>
