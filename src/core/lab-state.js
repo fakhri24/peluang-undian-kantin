@@ -23,7 +23,7 @@ import { MAX_QUEUE_POSITIONS } from "./queue-reflection.js";
  * @typedef {{
  *   activeTab: LabTab,
  *   theme: ThemeMode,
- *   projectorMode: boolean,
+ *   isFullscreen: boolean,
  *   experiment: ExperimentState,
  *   ani: AniState,
  *   reflection: ReflectionState,
@@ -62,14 +62,14 @@ export function createEmptySimulation() {
 /**
  * Membuat state lengkap aplikasi saat halaman pertama kali dibuka.
  * @param {ThemeMode} [theme]
- * @param {boolean} [projectorMode]
+ * @param {boolean} [isFullscreen]
  * @returns {LabAppState}
  */
-export function createInitialState(theme = "light", projectorMode = false) {
+export function createInitialState(theme = "light", isFullscreen = false) {
   return {
     activeTab: "experiment",
     theme,
-    projectorMode,
+    isFullscreen,
     experiment: createInitialExperiment("return-empty"),
     ani: {
       caseId: "two-thirds",

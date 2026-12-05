@@ -109,7 +109,7 @@ function renderHistoryTable(panel, history) {
     const info = CARD_INFO[record.drawn];
     const pill = qs(row, '[data-ref="col-card"]');
     pill.dataset.cardType = record.drawn;
-    pill.textContent = info.label;
+    qs(row, '[data-ref="col-card-text"]').textContent = info.label;
 
     qs(row, '[data-ref="col-step"]').textContent = `#${record.step}`;
     qs(row, '[data-ref="col-status"]').textContent = record.returned

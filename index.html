@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" data-theme="light" data-palette="rosepine" data-projector="off">
+<html lang="id" data-theme="light" data-palette="rosepine" data-fullscreen="off">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -46,11 +46,15 @@
           <button
             type="button"
             class="btn btn-soft btn-sm"
-            data-action="toggle-projector"
-            data-ref="projector-toggle"
+            data-action="toggle-fullscreen"
+            data-ref="fullscreen-toggle"
             aria-pressed="false"
           >
-            Mode Proyektor
+            <svg class="btn-ico-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <use href="#ico-fs-enter" data-fs-icon="enter"></use>
+              <use href="#ico-fs-exit" data-fs-icon="exit"></use>
+            </svg>
+            <span data-ref="fullscreen-label">Layar Penuh</span>
           </button>
           <button
             type="button"
@@ -248,7 +252,10 @@
                         data-card-type="drink"
                         data-ref="btn-pick-drink"
                       >
-                        Minuman Gratis
+                        <svg class="pick-ico-svg" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                          <use href="#ico-drink"></use>
+                        </svg>
+                        <span>Minuman Gratis</span>
                       </button>
                       <button
                         type="button"
@@ -258,7 +265,10 @@
                         data-card-type="food"
                         data-ref="btn-pick-food"
                       >
-                        Makanan Gratis
+                        <svg class="pick-ico-svg" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                          <use href="#ico-food"></use>
+                        </svg>
+                        <span>Makanan Gratis</span>
                       </button>
                       <button
                         type="button"
@@ -268,7 +278,10 @@
                         data-card-type="empty"
                         data-ref="btn-pick-empty"
                       >
-                        Kertas Kosong
+                        <svg class="pick-ico-svg" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                          <use href="#ico-empty"></use>
+                        </svg>
+                        <span>Kertas Kosong</span>
                       </button>
                     </div>
                   </div>
@@ -1067,6 +1080,28 @@
           />
         </symbol>
 
+        <symbol id="ico-fs-enter" viewBox="0 0 24 24">
+          <path
+            d="M 4 9 L 4 4 L 9 4 M 15 4 L 20 4 L 20 9 M 20 15 L 20 20 L 15 20 M 9 20 L 4 20 L 4 15"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+
+        <symbol id="ico-fs-exit" viewBox="0 0 24 24">
+          <path
+            d="M 9 4 L 9 9 L 4 9 M 20 9 L 15 9 L 15 4 M 15 20 L 15 15 L 20 15 M 4 15 L 9 15 L 9 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+
         <symbol id="ico-locked" viewBox="0 0 40 40">
           <rect
             x="8"
@@ -1146,9 +1181,19 @@
             vector-effect="non-scaling-stroke"
           />
         </svg>
-        <span class="voucher-label">
-          <span class="voucher-line-1" data-ref="token-line-1">Minuman</span>
-          <span class="voucher-line-2" data-ref="token-line-2">Gratis</span>
+        <span class="voucher-body">
+          <span class="voucher-art" aria-hidden="true">
+            <svg class="voucher-art-svg" data-art-kind="drink" viewBox="0 0 40 40" focusable="false">
+              <use href="#ico-drink"></use>
+            </svg>
+            <svg class="voucher-art-svg" data-art-kind="food" viewBox="0 0 40 40" focusable="false">
+              <use href="#ico-food"></use>
+            </svg>
+          </span>
+          <span class="voucher-label">
+            <span class="voucher-line-1" data-ref="token-line-1">Minuman</span>
+            <span class="voucher-line-2" data-ref="token-line-2">Gratis</span>
+          </span>
         </span>
       </div>
     </template>
@@ -1156,7 +1201,22 @@
     <template data-ref="tpl-history-row">
       <tr data-ui="history-row">
         <td data-ref="col-step"></td>
-        <td><span class="mini-pill" data-ref="col-card" data-card-type="drink"></span></td>
+        <td>
+          <span class="mini-pill" data-ref="col-card" data-card-type="drink">
+            <span class="mini-pill-art" aria-hidden="true">
+              <svg class="mini-pill-ico" data-art-kind="drink" viewBox="0 0 40 40" focusable="false">
+                <use href="#ico-drink"></use>
+              </svg>
+              <svg class="mini-pill-ico" data-art-kind="food" viewBox="0 0 40 40" focusable="false">
+                <use href="#ico-food"></use>
+              </svg>
+              <svg class="mini-pill-ico" data-art-kind="empty" viewBox="0 0 40 40" focusable="false">
+                <use href="#ico-empty"></use>
+              </svg>
+            </span>
+            <span data-ref="col-card-text"></span>
+          </span>
+        </td>
         <td data-ref="col-status"></td>
         <td class="mono-cell" data-ref="col-total"></td>
         <td class="mono-cell" data-ref="col-prob"></td>

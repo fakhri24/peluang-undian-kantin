@@ -12,21 +12,22 @@ const NEXT_LABELS = Object.freeze({
 });
 
 /**
- * Menyinkronkan atribut tema, mode proyektor, dan tombol header.
+ * Menyinkronkan atribut tema, status layar penuh, dan tombol header.
  * @param {import("../core/lab-state.js").LabAppState} state
  */
 function renderHeaderControls(state) {
   document.documentElement.dataset.theme = state.theme;
-  document.documentElement.dataset.projector = state.projectorMode ? "on" : "off";
+  document.documentElement.dataset.fullscreen = state.isFullscreen ? "on" : "off";
 
   const themeBtn = qs(document, '[data-ref="theme-toggle"]');
   const isDark = state.theme === "dark";
   themeBtn.textContent = isDark ? "Mode Terang" : "Mode Gelap";
   themeBtn.setAttribute("aria-pressed", String(isDark));
 
-  const projectorBtn = qs(document, '[data-ref="projector-toggle"]');
-  projectorBtn.textContent = state.projectorMode ? "Proyektor: Aktif" : "Mode Proyektor";
-  projectorBtn.setAttribute("aria-pressed", String(state.projectorMode));
+  const fsBtn = qs(document, '[data-ref="fullscreen-toggle"]');
+  const fsLabel = qs(fsBtn, '[data-ref="fullscreen-label"]');
+  fsLabel.textContent = state.isFullscreen ? "Keluar Layar Penuh" : "Layar Penuh";
+  fsBtn.setAttribute("aria-pressed", String(state.isFullscreen));
 }
 
 /**

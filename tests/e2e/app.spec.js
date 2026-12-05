@@ -28,7 +28,7 @@ async function dismissVisibleToasts(page) {
 }
 
 test.describe("Verifikasi End-to-End, Aksesibilitas WCAG, & Audit Visual", () => {
-  test("Alur lengkap 3 tahap, KaTeX, Mode Proyektor, Dark Mode, Mobile, & 0 pelanggaran Axe", async ({
+  test("Alur lengkap 3 tahap, KaTeX, Layar Penuh, Dark Mode, Mobile, & 0 pelanggaran Axe", async ({
     page,
   }) => {
     const errors = attachErrorCollector(page);
@@ -141,30 +141,39 @@ test.describe("Verifikasi End-to-End, Aksesibilitas WCAG, & Audit Visual", () =>
       fullPage: true,
     });
 
-    // Mode Gelap & Mode Proyektor
+    // Mode Gelap & Uji tombol Layar Penuh (Fullscreen API)
     await page.locator('[data-action="toggle-theme"]').click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: "test-results/04-reflection-dark.png", fullPage: true });
 
-    await page.locator('[data-action="toggle-projector"]').click();
+    const fsBtn = page.locator('[data-action="toggle-fullscreen"]');
+    await expect(fsBtn).toBeVisible();
+    await expect(page.locator('[data-ref="fullscreen-label"]')).toHaveText("Layar Penuh");
+    await fsBtn.click();
     await dismissVisibleToasts(page);
-    await expect(page.locator("html")).toHaveAttribute("data-projector", "on");
+    const isNowFs = await page.evaluate(() => Boolean(document.fullscreenElement));
+    if (isNowFs) {
+      await expect(page.locator("html")).toHaveAttribute("data-fullscreen", "on");
+      await expect(page.locator('[data-ref="fullscreen-label"]')).toHaveText("Keluar Layar Penuh");
+      await fsBtn.click();
+      await expect(page.locator("html")).toHaveAttribute("data-fullscreen", "off");
+    }
+
     await page.locator('[data-action="set-tab"][data-tab="experiment"]').click();
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.screenshot({ path: "test-results/05-projector-dark.png", fullPage: true });
+    await page.screenshot({ path: "test-results/05-experiment-dark.png", fullPage: true });
 
     await page.locator('[data-action="set-tab"][data-tab="ani"]').click();
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.screenshot({ path: "test-results/08-ani-projector-dark.png", fullPage: true });
+    await page.screenshot({ path: "test-results/08-ani-dark.png", fullPage: true });
     await page.locator('[data-action="set-tab"][data-tab="experiment"]').click();
 
-    // Mobile 390x844 (Light Mode, Proyektor nonaktif)
+    // Mobile 390x844 (Light Mode)
     await page.locator('[data-action="toggle-theme"]').click();
-    await page.locator('[data-action="toggle-projector"]').click();
     await dismissVisibleToasts(page);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.evaluate(() => window.scrollTo(0, 0));

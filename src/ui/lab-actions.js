@@ -50,16 +50,29 @@ export function createLabActions(store) {
       store.setState((prev) => ({ ...prev, theme: prev.theme === "dark" ? "light" : "dark" }));
     },
 
-    "toggle-projector"() {
-      const willEnable = !store.getState().projectorMode;
-      store.setState((prev) => ({ ...prev, projectorMode: willEnable }));
-      showToast(
-        willEnable ? "Mode Proyektor aktif" : "Mode Proyektor dimatikan",
-        willEnable
-          ? "Ukuran teks diperbesar agar nyaman dibaca dari kursi belakang."
-          : "Ukuran teks kembali ke standar perangkat.",
-        "info",
-      );
+    "toggle-fullscreen"() {
+      const rootEl = document.documentElement;
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {
+          showToast("Gagal keluar layar penuh", "Tekan tombol Esc untuk keluar.", "info");
+        });
+        return;
+      }
+      if (!document.fullscreenEnabled || typeof rootEl.requestFullscreen !== "function") {
+        showToast(
+          "Layar penuh tidak didukung",
+          "Peramban perangkat ini belum mendukung mode layar penuh otomatis.",
+          "info",
+        );
+        return;
+      }
+      rootEl.requestFullscreen().catch(() => {
+        showToast(
+          "Layar penuh dibatasi",
+          "Izinkan layar penuh atau tekan F11 pada papan ketik.",
+          "info",
+        );
+      });
     },
 
     "set-tab"(trigger) {

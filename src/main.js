@@ -6,7 +6,6 @@ import { createLabActions } from "./ui/lab-actions.js";
 import { renderApp } from "./ui/render-app.js";
 
 const THEME_KEY = "undian-kantin-theme-v1";
-const PROJECTOR_KEY = "undian-kantin-projector-v1";
 
 /**
  * Membaca preferensi tema tersimpan secara aman dengan nilai baku mode terang.
@@ -21,26 +20,12 @@ function loadSavedTheme() {
 }
 
 /**
- * Membaca preferensi Mode Proyektor tersimpan secara aman.
- * @returns {boolean}
- */
-function loadSavedProjector() {
-  try {
-    return localStorage.getItem(PROJECTOR_KEY) === "on";
-  } catch {
-    return false;
-  }
-}
-
-/**
- * Menyimpan preferensi tampilan lokal secara aman tanpa mematahkan mode privat.
+ * Menyimpan preferensi tema lokal secara aman tanpa mematahkan mode privat.
  * @param {"light" | "dark"} theme
- * @param {boolean} projectorMode
  */
-function saveDisplayPrefs(theme, projectorMode) {
+function saveThemePref(theme) {
   try {
     localStorage.setItem(THEME_KEY, theme);
-    localStorage.setItem(PROJECTOR_KEY, projectorMode ? "on" : "off");
   } catch {
     // Abaikan jika penyimpanan lokal dibatasi oleh kebijakan peramban.
   }
@@ -96,13 +81,26 @@ if (!(appRoot instanceof HTMLElement)) {
 const lifecycleController = new AbortController();
 const { signal } = lifecycleController;
 
-const store = createStore(createInitialState(loadSavedTheme(), loadSavedProjector()));
+const store = createStore(
+  createInitialState(loadSavedTheme(), Boolean(document.fullscreenElement)),
+);
 const actions = createLabActions(store);
 
 store.subscribe(
   (nextState) => {
-    saveDisplayPrefs(nextState.theme, nextState.projectorMode);
+    saveThemePref(nextState.theme);
     renderApp(appRoot, nextState);
+  },
+  { signal },
+);
+
+document.addEventListener(
+  "fullscreenchange",
+  () => {
+    store.setState((prev) => ({
+      ...prev,
+      isFullscreen: Boolean(document.fullscreenElement),
+    }));
   },
   { signal },
 );
