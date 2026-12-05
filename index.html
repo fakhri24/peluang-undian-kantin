@@ -432,7 +432,30 @@
             </div>
 
             <div class="zone-head">
-              <h3 class="zone-title">Susun Pengambilan 4 Orang Sebelum Anna</h3>
+              <div>
+                <h3 class="zone-title">Susun Pengambilan 4 Orang Sebelum Anna</h3>
+                <p class="ani-legend-row">
+                  <span>Klik tiket atau pilih ikon:</span>
+                  <span class="ani-legend-chip" data-card-type="drink">
+                    <svg class="mini-vec-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                      <use href="#ico-drink"></use>
+                    </svg>
+                    <span>Minuman (keluar)</span>
+                  </span>
+                  <span class="ani-legend-chip" data-card-type="food">
+                    <svg class="mini-vec-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                      <use href="#ico-food"></use>
+                    </svg>
+                    <span>Makanan (keluar)</span>
+                  </span>
+                  <span class="ani-legend-chip" data-card-type="empty">
+                    <svg class="mini-vec-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                      <use href="#ico-empty"></use>
+                    </svg>
+                    <span>Kosong (kembali ke kotak)</span>
+                  </span>
+                </p>
+              </div>
               <button
                 type="button"
                 class="btn btn-secondary btn-sm"
@@ -442,7 +465,56 @@
               </button>
             </div>
 
-            <div class="slots-grid" data-ref="ani-slots-grid"></div>
+            <div class="ani-queue-stage" data-ref="ani-queue-stage">
+              <div
+                class="slots-grid"
+                role="group"
+                aria-label="Pilihan kartu 4 orang sebelum Anna"
+                data-ref="ani-slots-grid"
+              ></div>
+
+              <div class="ani-queue-arrow" aria-hidden="true">
+                <svg class="queue-arrow-svg" viewBox="0 0 28 28" focusable="false">
+                  <path
+                    d="M 5 14 L 21 14 M 15 8 L 21 14 L 15 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+
+              <article
+                class="anna-stage-card"
+                data-ref="ani-anna-card"
+                data-state="miss"
+                aria-label="Giliran Anna sebagai orang kelima"
+              >
+                <div class="anna-card-head">
+                  <span class="anna-avatar-wrap" aria-hidden="true">
+                    <svg class="anna-avatar-svg" viewBox="0 0 48 48" focusable="false">
+                      <use href="#ico-anna"></use>
+                    </svg>
+                  </span>
+                  <div class="anna-id-text">
+                    <p class="anna-name">Anna</p>
+                    <p class="anna-order">Orang ke-5</p>
+                  </div>
+                </div>
+
+                <div class="anna-bubble">
+                  <p class="anna-bubble-label">Peluang Dapat Hadiah</p>
+                  <p class="anna-bubble-prob" data-ref="ani-anna-prob">8/13</p>
+                  <span class="anna-status-pill" data-ref="ani-anna-status">Target: 2/3</span>
+                </div>
+
+                <p class="anna-taken-summary" data-ref="ani-anna-taken">
+                  2 hadiah keluar · 2 kosong kembali
+                </p>
+              </article>
+            </div>
 
             <div class="ani-result-panel" data-ref="ani-result-panel" data-state="miss">
               <div class="ani-result-metrics">
@@ -458,6 +530,47 @@
                   <p class="stat-sub" data-ref="ani-prob-sub">61,5%</p>
                 </div>
               </div>
+
+              <div
+                class="ani-mini-box"
+                role="group"
+                aria-label="Ilustrasi sisa 15 kupon di dalam kotak saat giliran Anna"
+                data-ref="ani-mini-box"
+              >
+                <div class="ani-mini-group" data-group="drink">
+                  <div class="ani-mini-group-head">
+                    <span class="ani-mini-group-title">Minuman</span>
+                    <span class="ani-mini-badge" data-card-type="drink" data-ref="ani-mini-count-drink">
+                      5/6 sisa
+                    </span>
+                  </div>
+                  <div class="ani-mini-pile" data-ref="ani-mini-pile-drink"></div>
+                </div>
+
+                <div class="ani-mini-group" data-group="food">
+                  <div class="ani-mini-group-head">
+                    <span class="ani-mini-group-title">Makanan</span>
+                    <span class="ani-mini-badge" data-card-type="food" data-ref="ani-mini-count-food">
+                      3/4 sisa
+                    </span>
+                  </div>
+                  <div class="ani-mini-pile" data-ref="ani-mini-pile-food"></div>
+                </div>
+
+                <div class="ani-mini-group" data-group="empty">
+                  <div class="ani-mini-group-head">
+                    <span class="ani-mini-group-title">Kosong (Tetap)</span>
+                    <span class="ani-mini-badge" data-card-type="empty" data-ref="ani-mini-count-empty">
+                      5/5 utuh
+                    </span>
+                  </div>
+                  <div class="ani-mini-pile" data-ref="ani-mini-pile-empty"></div>
+                  <p class="ani-return-note" data-ref="ani-empty-return-note">
+                    2× diambil lalu kembali ke kotak
+                  </p>
+                </div>
+              </div>
+
               <p class="ani-verdict" role="status" aria-live="polite" data-ref="ani-verdict">
                 Belum cocok dengan target. Coba ubah kartu yang diambil 4 orang sebelum Anna.
               </p>
@@ -758,6 +871,227 @@
       data-ref="toast-region"
     ></div>
 
+    <svg class="svg-sprite" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="ico-voucher-bg" viewBox="0 0 160 96">
+          <path
+            class="ticket-svg-shape"
+            d="M 9 2 L 151 2 A 7 7 0 0 0 158 9 L 158 41 A 7 7 0 0 0 158 55 L 158 87 A 7 7 0 0 0 151 94 L 9 94 A 7 7 0 0 0 2 87 L 2 55 A 7 7 0 0 0 2 41 L 2 9 A 7 7 0 0 0 9 2 Z"
+            vector-effect="non-scaling-stroke"
+          />
+          <line
+            class="ticket-svg-perf"
+            x1="14"
+            y1="13"
+            x2="14"
+            y2="83"
+            vector-effect="non-scaling-stroke"
+          />
+          <line
+            class="ticket-svg-perf"
+            x1="146"
+            y1="13"
+            x2="146"
+            y2="83"
+            vector-effect="non-scaling-stroke"
+          />
+        </symbol>
+
+        <symbol id="ico-drink" viewBox="0 0 40 40">
+          <path
+            d="M 22 4 L 28 4 L 25 14"
+            fill="none"
+            stroke="var(--ico-drink-straw)"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M 11 14 A 9 7.5 0 0 1 29 14 Z"
+            fill="var(--ico-drink-lid)"
+            stroke="var(--ico-drink-stroke)"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M 10 14 L 30 14 L 27.5 34 A 2.5 2.5 0 0 1 25 36 L 15 36 A 2.5 2.5 0 0 1 12.5 34 Z"
+            fill="var(--ico-drink-cup)"
+            stroke="var(--ico-drink-stroke)"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M 11.4 21 Q 16 19 20 21 T 28.6 21 L 27.4 33.5 A 2 2 0 0 1 25.4 35 L 14.6 35 A 2 2 0 0 1 12.6 33.5 Z"
+            fill="var(--ico-drink-liquid)"
+          />
+          <rect
+            x="14.5"
+            y="24"
+            width="4.5"
+            height="4.5"
+            rx="1"
+            fill="var(--ico-drink-ice)"
+            opacity="0.9"
+          />
+          <rect
+            x="21.2"
+            y="26.5"
+            width="4.2"
+            height="4.2"
+            rx="1"
+            fill="var(--ico-drink-ice)"
+            opacity="0.82"
+          />
+        </symbol>
+
+        <symbol id="ico-food" viewBox="0 0 40 40">
+          <path
+            d="M 8 20 C 8 11.5 13.5 8 20 8 C 26.5 8 32 11.5 32 20 Z"
+            fill="var(--ico-food-bun)"
+            stroke="var(--ico-food-stroke)"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+          <circle cx="15.5" cy="13.2" r="1.15" fill="var(--ico-food-sesame)" />
+          <circle cx="20" cy="11.5" r="1.15" fill="var(--ico-food-sesame)" />
+          <circle cx="24.5" cy="13.4" r="1.15" fill="var(--ico-food-sesame)" />
+          <path
+            d="M 7 21.5 Q 10.2 19 13.5 21.5 T 20 21.5 T 26.5 21.5 T 33 21.5"
+            fill="none"
+            stroke="var(--ico-food-leaf)"
+            stroke-width="2.6"
+            stroke-linecap="round"
+          />
+          <rect
+            x="8"
+            y="23.5"
+            width="24"
+            height="4.8"
+            rx="2.4"
+            fill="var(--ico-food-patty)"
+            stroke="var(--ico-food-stroke)"
+            stroke-width="1.8"
+          />
+          <path
+            d="M 9 28.5 L 31 28.5 L 30.2 31.6 A 3 3 0 0 1 27.3 34 L 12.7 34 A 3 3 0 0 1 9.8 31.6 Z"
+            fill="var(--ico-food-bun)"
+            stroke="var(--ico-food-stroke)"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </symbol>
+
+        <symbol id="ico-empty" viewBox="0 0 40 40">
+          <path
+            d="M 10 6 L 24 6 L 30 12 L 30 34 L 10 34 Z"
+            fill="var(--ico-empty-paper)"
+            stroke="var(--ico-empty-stroke)"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M 24 6 L 24 12 L 30 12"
+            fill="none"
+            stroke="var(--ico-empty-stroke)"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M 24.5 22.8 A 5.4 5.4 0 1 1 22.8 17.7"
+            fill="none"
+            stroke="var(--ico-empty-arrow)"
+            stroke-width="2.3"
+            stroke-linecap="round"
+          />
+          <path
+            d="M 23.4 14.3 L 23.8 18.4 L 19.6 18.2"
+            fill="none"
+            stroke="var(--ico-empty-arrow)"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+
+        <symbol id="ico-student" viewBox="0 0 44 44">
+          <circle cx="22" cy="22" r="20" fill="var(--avatar-bg)" stroke="var(--avatar-ring)" stroke-width="1.8" />
+          <path
+            d="M 10.5 36.5 C 11.8 29.8 16.2 26.5 22 26.5 C 27.8 26.5 32.2 29.8 33.5 36.5"
+            fill="var(--avatar-cloth)"
+            stroke="var(--avatar-stroke)"
+            stroke-width="1.7"
+            stroke-linecap="round"
+          />
+          <path
+            d="M 14 21.5 C 14 14 17.5 10.5 22 10.5 C 26.5 10.5 30 14 30 21.5 C 30 26.2 27.8 29 22 29 C 16.2 29 14 26.2 14 21.5 Z"
+            fill="var(--avatar-cloth)"
+            stroke="var(--avatar-stroke)"
+            stroke-width="1.7"
+          />
+          <circle cx="22" cy="19.5" r="5.3" fill="var(--avatar-face)" stroke="var(--avatar-stroke)" stroke-width="1.5" />
+          <circle cx="20.2" cy="19" r="0.85" fill="var(--avatar-stroke)" />
+          <circle cx="23.8" cy="19" r="0.85" fill="var(--avatar-stroke)" />
+          <path
+            d="M 20.1 21.4 Q 22 23 23.9 21.4"
+            fill="none"
+            stroke="var(--avatar-stroke)"
+            stroke-width="1.35"
+            stroke-linecap="round"
+          />
+        </symbol>
+
+        <symbol id="ico-anna" viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="22" fill="var(--anna-avatar-bg)" stroke="var(--anna-avatar-ring)" stroke-width="2" />
+          <path
+            d="M 11.5 40 C 13 32.5 17.8 28.8 24 28.8 C 30.2 28.8 35 32.5 36.5 40"
+            fill="var(--anna-avatar-cloth)"
+            stroke="var(--anna-avatar-stroke)"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+          <path
+            d="M 15.2 23.2 C 15.2 14.8 19 10.8 24 10.8 C 29 10.8 32.8 14.8 32.8 23.2 C 32.8 28.6 30.3 31.6 24 31.6 C 17.7 31.6 15.2 28.6 15.2 23.2 Z"
+            fill="var(--anna-avatar-cloth)"
+            stroke="var(--anna-avatar-stroke)"
+            stroke-width="1.8"
+          />
+          <circle cx="24" cy="21" r="5.9" fill="var(--avatar-face)" stroke="var(--anna-avatar-stroke)" stroke-width="1.6" />
+          <circle cx="22" cy="20.4" r="0.95" fill="var(--anna-avatar-stroke)" />
+          <circle cx="26" cy="20.4" r="0.95" fill="var(--anna-avatar-stroke)" />
+          <path
+            d="M 21.7 23.1 Q 24 25 26.3 23.1"
+            fill="none"
+            stroke="var(--anna-avatar-stroke)"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+        </symbol>
+
+        <symbol id="ico-locked" viewBox="0 0 40 40">
+          <rect
+            x="8"
+            y="8"
+            width="24"
+            height="24"
+            rx="6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-dasharray="3.5 3"
+            opacity="0.55"
+          />
+          <path
+            d="M 17 16.5 A 3 3 0 1 1 21.8 19 C 20.8 19.8 20 20.5 20 22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <circle cx="20" cy="26" r="1.25" fill="currentColor" />
+        </symbol>
+      </defs>
+    </svg>
+
     <template data-ref="tpl-toast">
       <div class="toast-item" data-ui="toast-item" data-tone="info">
         <div class="toast-body">
@@ -830,9 +1164,52 @@
     </template>
 
     <template data-ref="tpl-ani-slot">
-      <article class="slot-card" data-ui="ani-slot" data-slot-index="0">
-        <p class="slot-heading" data-ref="slot-heading">Orang ke-1</p>
-        <div class="slot-btn-stack" role="group" data-ref="slot-group">
+      <article class="slot-card" data-ui="ani-slot" data-slot-index="0" data-card-type="drink">
+        <div class="slot-person-row">
+          <span class="slot-avatar-badge" aria-hidden="true">
+            <svg class="slot-avatar-svg" viewBox="0 0 44 44" focusable="false">
+              <use href="#ico-student"></use>
+            </svg>
+            <span class="slot-order-dot" data-ref="slot-order-num">1</span>
+          </span>
+          <p class="slot-heading" data-ref="slot-heading">Orang ke-1</p>
+        </div>
+
+        <button
+          type="button"
+          class="slot-voucher-btn"
+          data-action="cycle-ani-slot"
+          data-slot-index="0"
+          data-card-type="drink"
+          data-ref="slot-voucher-btn"
+        >
+          <svg
+            class="slot-voucher-bg"
+            viewBox="0 0 160 96"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <use href="#ico-voucher-bg"></use>
+          </svg>
+          <span class="slot-voucher-content">
+            <span class="slot-voucher-art" aria-hidden="true">
+              <svg class="slot-art-svg" data-art-kind="drink" viewBox="0 0 40 40" focusable="false">
+                <use href="#ico-drink"></use>
+              </svg>
+              <svg class="slot-art-svg" data-art-kind="food" viewBox="0 0 40 40" focusable="false">
+                <use href="#ico-food"></use>
+              </svg>
+              <svg class="slot-art-svg" data-art-kind="empty" viewBox="0 0 40 40" focusable="false">
+                <use href="#ico-empty"></use>
+              </svg>
+            </span>
+            <span class="slot-voucher-name" data-ref="slot-card-name">Minuman</span>
+            <span class="slot-voucher-flow" data-ref="slot-card-flow">Keluar kotak</span>
+          </span>
+        </button>
+
+        <div class="slot-icon-picker" role="group" data-ref="slot-group">
           <button
             type="button"
             class="slot-pick-btn"
@@ -842,8 +1219,12 @@
             data-card-type="drink"
             data-state="inactive"
             aria-pressed="false"
+            aria-label="Minuman Gratis"
+            title="Pilih Minuman Gratis"
           >
-            Minuman
+            <svg class="picker-ico-svg" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <use href="#ico-drink"></use>
+            </svg>
           </button>
           <button
             type="button"
@@ -854,8 +1235,12 @@
             data-card-type="food"
             data-state="inactive"
             aria-pressed="false"
+            aria-label="Makanan Gratis"
+            title="Pilih Makanan Gratis"
           >
-            Makanan
+            <svg class="picker-ico-svg" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <use href="#ico-food"></use>
+            </svg>
           </button>
           <button
             type="button"
@@ -866,11 +1251,62 @@
             data-card-type="empty"
             data-state="inactive"
             aria-pressed="false"
+            aria-label="Kertas Kosong"
+            title="Pilih Kertas Kosong (kembali ke kotak)"
           >
-            Kosong
+            <svg class="picker-ico-svg" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <use href="#ico-empty"></use>
+            </svg>
           </button>
         </div>
       </article>
+    </template>
+
+    <template data-ref="tpl-ani-mini-token">
+      <div
+        class="ani-mini-ticket"
+        data-ui="ani-mini-token"
+        data-card-type="drink"
+        data-state="in-box"
+      >
+        <svg
+          class="ani-mini-ticket-bg"
+          viewBox="0 0 160 96"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <use href="#ico-voucher-bg"></use>
+        </svg>
+        <span class="ani-mini-ticket-art" aria-hidden="true">
+          <svg class="mini-ticket-ico" data-art-kind="drink" viewBox="0 0 40 40" focusable="false">
+            <use href="#ico-drink"></use>
+          </svg>
+          <svg class="mini-ticket-ico" data-art-kind="food" viewBox="0 0 40 40" focusable="false">
+            <use href="#ico-food"></use>
+          </svg>
+          <svg class="mini-ticket-ico" data-art-kind="empty" viewBox="0 0 40 40" focusable="false">
+            <use href="#ico-empty"></use>
+          </svg>
+        </span>
+      </div>
+    </template>
+
+    <template data-ref="tpl-combo-icon">
+      <span class="combo-ico-chip" data-card-type="drink" aria-hidden="true">
+        <svg class="combo-ico-svg" data-art-kind="drink" viewBox="0 0 40 40" focusable="false">
+          <use href="#ico-drink"></use>
+        </svg>
+        <svg class="combo-ico-svg" data-art-kind="food" viewBox="0 0 40 40" focusable="false">
+          <use href="#ico-food"></use>
+        </svg>
+        <svg class="combo-ico-svg" data-art-kind="empty" viewBox="0 0 40 40" focusable="false">
+          <use href="#ico-empty"></use>
+        </svg>
+        <svg class="combo-ico-svg" data-art-kind="locked" viewBox="0 0 40 40" focusable="false">
+          <use href="#ico-locked"></use>
+        </svg>
+      </span>
     </template>
 
     <template data-ref="tpl-combo-pill">
@@ -882,6 +1318,7 @@
         data-state="locked"
       >
         <span class="combo-mark" data-ref="combo-mark" aria-hidden="true">○</span>
+        <span class="combo-icons" data-ref="combo-icons" aria-hidden="true"></span>
         <span data-ref="combo-text"></span>
       </button>
     </template>

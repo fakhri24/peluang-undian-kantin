@@ -4,38 +4,13 @@ import {
   evaluateAniSlots,
   listValidCombinations,
 } from "../core/ani-challenge.js";
+import {
+  renderAniAnnaCard,
+  renderAniMiniBox,
+  renderAniSlots,
+  renderComboIconRow,
+} from "./ani-visuals.js";
 import { cloneTemplateElement, qs, qsTemplate } from "./dom.js";
-
-/**
- * Merender 4 kartu slot interaktif untuk memilih kartu yang diambil 4 orang sebelum Anna.
- * @param {HTMLElement} panel
- * @param {readonly import("../core/lottery-box.js").CardType[]} slots
- */
-function renderAniSlots(panel, slots) {
-  const grid = qs(panel, '[data-ref="ani-slots-grid"]');
-  const templateEl = qsTemplate(document, '[data-ref="tpl-ani-slot"]');
-
-  const cards = slots.map((selectedCard, idx) => {
-    const card = cloneTemplateElement(templateEl);
-    card.dataset.slotIndex = String(idx);
-    qs(card, '[data-ref="slot-heading"]').textContent = `Orang ke-${idx + 1}`;
-    qs(card, '[data-ref="slot-group"]').setAttribute(
-      "aria-label",
-      `Pilih kartu Orang ke-${idx + 1}`,
-    );
-
-    for (const btn of card.querySelectorAll('[data-action="set-ani-slot"]')) {
-      if (!(btn instanceof HTMLElement)) continue;
-      btn.dataset.slotIndex = String(idx);
-      const isSelected = btn.dataset.card === selectedCard;
-      btn.dataset.state = isSelected ? "active" : "inactive";
-      btn.setAttribute("aria-pressed", String(isSelected));
-    }
-    return card;
-  });
-
-  grid.replaceChildren(...cards);
-}
 
 /**
  * Merender pelacak kombinasi valid yang sudah ditemukan peserta.
@@ -60,6 +35,7 @@ function renderComboTracker(panel, caseId, foundKeys) {
     pill.dataset.food = String(item.food);
     pill.dataset.empty = String(item.empty);
     qs(pill, '[data-ref="combo-mark"]').textContent = isFound ? "✓" : "○";
+    renderComboIconRow(qs(pill, '[data-ref="combo-icons"]'), item, isFound);
     qs(pill, '[data-ref="combo-text"]').textContent = isFound
       ? item.label
       : `Kombinasi valid #${idx + 1} (belum ditemukan)`;
@@ -154,7 +130,9 @@ export function renderAniView(appRoot, aniState) {
   qs(panel, '[data-ref="proof-seven-twelfths"]').hidden = aniState.caseId !== "seven-twelfths";
 
   renderAniSlots(panel, aniState.slots);
+  renderAniAnnaCard(panel, config, evaluation);
   renderAniReadout(panel, config, evaluation);
+  renderAniMiniBox(panel, evaluation.remainingBox, evaluation.emptyTaken);
   renderComboTracker(panel, aniState.caseId, aniState.discoveredKeys[aniState.caseId]);
   renderPathDiagram(panel, aniState.caseId);
 }

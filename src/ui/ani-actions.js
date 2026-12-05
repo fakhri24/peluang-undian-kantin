@@ -5,6 +5,7 @@ import {
   listValidCombinations,
 } from "../core/ani-challenge.js";
 import { isValidCardType, isValidCaseId } from "../core/lab-state.js";
+import { CARD_TYPES } from "../core/lottery-box.js";
 import { showToast } from "./toast.js";
 
 /**
@@ -106,6 +107,18 @@ export function createAniActions(store) {
 
       const currentSlots = [...store.getState().ani.slots];
       currentSlots[slotIndex] = card;
+      commitSlots(currentSlots);
+    },
+
+    /** @param {HTMLElement} trigger */
+    "cycle-ani-slot"(trigger) {
+      const slotIndex = Number(trigger.dataset.slotIndex);
+      if (!Number.isInteger(slotIndex) || slotIndex < 0 || slotIndex >= PEOPLE_BEFORE_ANI) return;
+
+      const currentSlots = [...store.getState().ani.slots];
+      const currentIdx = CARD_TYPES.indexOf(currentSlots[slotIndex]);
+      const nextCard = CARD_TYPES[(currentIdx + 1) % CARD_TYPES.length];
+      currentSlots[slotIndex] = nextCard;
       commitSlots(currentSlots);
     },
 

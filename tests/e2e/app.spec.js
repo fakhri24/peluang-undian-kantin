@@ -74,9 +74,16 @@ test.describe("Verifikasi End-to-End, Aksesibilitas WCAG, & Audit Visual", () =>
     await page.locator('[data-ref="btn-pick-drink"]').click();
     await expect(page.locator('[data-ref="metric-total"]')).toHaveText("15");
 
-    // TAHAP 2: Dilema Anna
+    // TAHAP 2: Dilema Anna (antrean visual vektor + mini kotak 15 tiket + kartu Anna)
     await page.locator('[data-action="set-tab"][data-tab="ani"]').click();
     await expect(page.locator('[data-ref="panel-ani"]')).toBeVisible();
+    await expect(page.locator('[data-ui="ani-mini-token"]')).toHaveCount(15);
+
+    // Uji klik langsung tiket bergambar untuk mengganti kartu Orang ke-1 (drink -> food)
+    const firstVoucher = page.locator('[data-action="cycle-ani-slot"][data-slot-index="0"]');
+    await expect(firstVoucher).toHaveAttribute("data-card-type", "drink");
+    await firstVoucher.click();
+    await expect(firstVoucher).toHaveAttribute("data-card-type", "food");
 
     // Kasus 1: Target 2/3 → ubah semua 4 slot jadi Kosong
     for (let i = 0; i < 4; i += 1) {
@@ -88,6 +95,7 @@ test.describe("Verifikasi End-to-End, Aksesibilitas WCAG, & Audit Visual", () =>
       "data-state",
       "match",
     );
+    await expect(page.locator('[data-ref="ani-anna-card"]')).toHaveAttribute("data-state", "match");
     await expect(page.locator('[data-ref="ani-combo-counter"]')).toHaveText("1 / 1 ditemukan");
     await dismissVisibleToasts(page);
 
@@ -147,6 +155,12 @@ test.describe("Verifikasi End-to-End, Aksesibilitas WCAG, & Audit Visual", () =>
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: "test-results/05-projector-dark.png", fullPage: true });
+
+    await page.locator('[data-action="set-tab"][data-tab="ani"]').click();
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: "test-results/08-ani-projector-dark.png", fullPage: true });
+    await page.locator('[data-action="set-tab"][data-tab="experiment"]').click();
 
     // Mobile 390x844 (Light Mode, Proyektor nonaktif)
     await page.locator('[data-action="toggle-theme"]').click();
